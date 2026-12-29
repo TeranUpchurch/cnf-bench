@@ -5,7 +5,10 @@ mode 'edge': B in class0, Y=B-a+b in class1 (a=k-1,b=k), T=B-a, w_t=k+1+t: B-t+w
   sigma a permutation of T (k-1 points, fixed points allowed) of given type; the ball includes B itself.
 Full cliques: exactly one per class. Partial cliques (some member outside the ball): at most one. No dependencies.
 usage: genpar.py mode k r type out.cnf"""
-import sys, itertools
+import sys, itertools, runpy
+if sys.argv[1] in ("lsq", "lq"):
+    sys.argv[0] = __file__.replace("genpar", "genlsq" if sys.argv[1] == "lsq" else "genlq")
+    runpy.run_path(sys.argv[0], run_name="__main__"); sys.exit(0)
 mode, k, r, ty, out = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5]
 ct = [int(a) for a in ty.split(',')]; n = 2 * k
 nc = 1 if mode == 'one' else 2
