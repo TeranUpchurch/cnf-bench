@@ -13,7 +13,7 @@ jobs:
       - run:
           name: Solve cube slice
           no_output_timeout: 60m
-          command: python3 scripts/runcubes.py 20 $CIRCLE_NODE_INDEX 30 420 | tee cubes.txt
+          command: python3 scripts/runcubes.py 22 $CIRCLE_NODE_INDEX 40 420 | tee cubes.txt
       - store_artifacts:
           path: cubes.txt
 workflows:
