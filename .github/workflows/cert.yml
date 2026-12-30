@@ -23,7 +23,7 @@ jobs:
       - name: Build CaDiCaL and drat-trim
         run: |
           git clone --depth 1 https://github.com/arminbiere/cadical.git && (cd cadical && ./configure >/dev/null && make -j2 >/dev/null)
-          git clone --depth 1 https://github.com/marijnheule/drat-trim.git && (cd drat-trim && make >/dev/null)
+          git clone --depth 1 https://github.com/marijnheule/drat-trim.git && (cd drat-trim && gcc -O2 -std=gnu99 -o drat-trim drat-trim.c)
       - name: Solve with proof and check it
         run: |
           python3 scripts/genpar.py ${{ matrix.job }} k.cnf
