@@ -45,7 +45,7 @@ workflows:
       - cubes:
           filters:
             branches:
-              only: cubes
+              only: run
   cl:
     when:
       or:
@@ -55,4 +55,4 @@ workflows:
       - cl:
           filters:
             branches:
-              only: cl
+              only: run
