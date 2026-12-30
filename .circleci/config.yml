@@ -12,8 +12,8 @@ jobs:
           git clone --depth 1 https://github.com/arminbiere/kissat.git && (cd kissat && ./configure >/dev/null && make -j2 >/dev/null)
       - run:
           name: Solve cube slice
-          no_output_timeout: 60m
-          command: python3 scripts/runcubes.py 22 $CIRCLE_NODE_INDEX 40 420 | tee cubes.txt
+          no_output_timeout: 30m
+          command: DEPTH=3 python3 scripts/runcubes.py 20 $CIRCLE_NODE_INDEX 1365 1200 | tee cubes.txt
       - store_artifacts:
           path: cubes.txt
 workflows:
