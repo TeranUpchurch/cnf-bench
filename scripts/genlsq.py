@@ -7,7 +7,8 @@ import sys, itertools
 v, r, variant, out = int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5]
 p = v - 3; Q0 = {0, 1, 2, 3}
 K = int(variant[1:]) if variant.startswith('m') else p  # 'mK': only K disjoint SQS(v) (partial large set)
-V = [Q for Q in itertools.combinations(range(v), 4) if len(Q0 & set(Q)) >= 4 - r]; idx = {Q: i for i, Q in enumerate(V)}
+G = int(variant[1:]) if variant.startswith('g') else 0  # 'gM': all 4-sets meeting {0..M-1} (r ignored)
+V = [Q for Q in itertools.combinations(range(v), 4) if (set(Q) & set(range(G)) if G else len(Q0 & set(Q)) >= 4 - r)]; idx = {Q: i for i, Q in enumerate(V)}
 nv = [len(V) * K]; cls = []
 def X(Q, c): return idx[Q] * K + c + 1
 def new():
