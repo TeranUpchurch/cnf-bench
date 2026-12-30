@@ -18,6 +18,10 @@ jobs:
           path: cubes.txt
 workflows:
   cubes:
+    when:  # only the TeranUpchurch org project, never another org following this repo
+      or:
+        - equal: [ "github/TeranUpchurch/cnf-bench", << pipeline.project.slug >> ]
+        - equal: [ "gh/TeranUpchurch/cnf-bench", << pipeline.project.slug >> ]
     jobs:
       - cubes:
           filters:
