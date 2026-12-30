@@ -1,0 +1,25 @@
+version: 2.1
+jobs:
+  cubes:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: medium
+    parallelism: 8
+    steps:
+      - checkout
+      - run: |
+          git clone --depth 1 https://github.com/arminbiere/cadical.git && (cd cadical && ./configure >/dev/null && make -j2 >/dev/null)
+          git clone --depth 1 https://github.com/arminbiere/kissat.git && (cd kissat && ./configure >/dev/null && make -j2 >/dev/null)
+      - run:
+          name: Solve cube slice
+          no_output_timeout: 60m
+          command: python3 scripts/runcubes.py 20 $CIRCLE_NODE_INDEX 30 420 | tee cubes.txt
+      - store_artifacts:
+          path: cubes.txt
+workflows:
+  cubes:
+    jobs:
+      - cubes:
+          filters:
+            branches:
+              only: cubes
